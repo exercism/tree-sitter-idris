@@ -1094,8 +1094,48 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_field_name"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_field_name"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "loname"
+                  },
+                  "named": true,
+                  "value": "field_name"
+                },
+                {
+                  "type": "REPEAT1",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_immediate_dot"
+                      },
+                      {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_immediate_loname"
+                        },
+                        "named": true,
+                        "value": "field_name"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "CHOICE",
@@ -7288,6 +7328,10 @@
     },
     {
       "type": "PATTERN",
+      "value": "\\t"
+    },
+    {
+      "type": "PATTERN",
       "value": "\\n"
     },
     {
@@ -7333,6 +7377,10 @@
       "_name",
       "_name_op",
       "_field_name"
+    ],
+    [
+      "_record_field_update",
+      "_record_access_field"
     ],
     [
       "_q_name",

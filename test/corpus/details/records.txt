@@ -439,3 +439,34 @@ _ = { conArgTypes $= ((rig, arg) ::) } <$> constructorView b
         (loname))
       (exp_name
         (loname)))))
+
+================================================================================
+Records with a field path
+================================================================================
+
+f p = { born.bornAt.street $= g, address.street := s } p
+
+--------------------------------------------------------------------------------
+
+(idris
+  (function
+    (lhs
+      (funvar
+        (loname)
+        (patterns
+          (pat_name
+            (loname)))))
+    (rhs
+      (record_update
+        (field_name)
+        (field_name)
+        (field_name)
+        (exp_name
+          (loname))
+        (comma)
+        (field_name)
+        (field_name)
+        (exp_name
+          (loname)))
+      (exp_name
+        (loname)))))

@@ -21,6 +21,7 @@ export default grammar({
    */
   extras: $ => [
     /\p{Zs}/,
+    /\t/,
     /\n/,
     /\r/,
     $.cpp,
@@ -100,6 +101,7 @@ export default grammar({
     [$._name, $._name_op],
     [$._name_op, $._field_name],
     [$._name, $._name_op, $._field_name],
+    [$._record_field_update, $._record_access_field],
     [$._q_name, $._name_op],
     [$._q_name, $._q_name_op],
 

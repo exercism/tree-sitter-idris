@@ -45,7 +45,13 @@ export default {
   _field_name: $ => alias($.loname, $.field_name),
 
   _record_field_update: $ => seq(
-    $._field_name,
+    choice(
+      $._field_name,
+      seq(
+        alias($.loname, $.field_name),
+        repeat1(seq($._immediate_dot, alias($._immediate_loname, $.field_name))),
+      ),
+    ),
     choice(
       seq(choice(':=', '$='), $._exp),
       braces(sep($.comma,
